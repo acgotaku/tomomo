@@ -65,6 +65,22 @@
           />
           <span :class="$style.linkText"> {{ $t('views.qrcode.title') }}</span>
         </router-link>
+        <router-link
+          :class="$style.link"
+          :to="{
+            name: 'textImage'
+          }"
+        >
+          <img
+            width="128"
+            height="128"
+            src="@/assets/images/text_image.png"
+            :class="$style.icon"
+          />
+          <span :class="$style.linkText">
+            {{ $t('views.textImage.title') }}</span
+          >
+        </router-link>
       </div>
     </div>
   </div>

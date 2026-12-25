@@ -1,0 +1,13 @@
+# Vue CLI 4 and yorkie (git hooks) expect a flat node_modules
+nodeLinker: hoisted
+
+# yorkie writes to .git/hooks in its install script, which a cached build skips
+sideEffectsCache: false
+
+onlyBuiltDependencies:
+  - yorkie
+
+ignoredBuiltDependencies:
+  - core-js
+  - ejs
+  - fsevents

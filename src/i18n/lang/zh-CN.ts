@@ -41,6 +41,31 @@ export default {
     },
     qrcode: {
       title: '二维码生成器'
+    },
+    textImage: {
+      title: '文字转图片',
+      titlePlaceholder: '标题（可不填）',
+      contentPlaceholder: '在这里输入正文，每次换行为一个段落',
+      empty: '输入文字后，图片会自动生成在这里',
+      count: '共 {count} 张图片',
+      prev: '上一张',
+      next: '下一张',
+      download: '下载',
+      downloadAll: '全部下载',
+      failed: '图片生成失败。',
+      background: '背景色',
+      display: '显示',
+      showCount: '全文字数',
+      showReadingTime: '阅读时间',
+      theme: {
+        pink: '粉白',
+        beige: '米黄',
+        green: '浅绿',
+        blue: '浅蓝',
+        purple: '浅紫',
+        dark: '深色',
+        custom: '自定义'
+      }
     }
   }
 };

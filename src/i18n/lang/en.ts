@@ -41,6 +41,32 @@ export default {
     },
     qrcode: {
       title: 'QR Code Generator'
+    },
+    textImage: {
+      title: 'Text to Image',
+      titlePlaceholder: 'Title (optional)',
+      contentPlaceholder:
+        'Enter the article here. Each line becomes a paragraph',
+      empty: 'Images appear here once you enter some text',
+      count: 'Images: {count}.',
+      prev: 'Previous',
+      next: 'Next',
+      download: 'Download',
+      downloadAll: 'Download all',
+      failed: 'Failed to generate images.',
+      background: 'Background',
+      display: 'Show',
+      showCount: 'Word count',
+      showReadingTime: 'Reading time',
+      theme: {
+        pink: 'Pink',
+        beige: 'Beige',
+        green: 'Green',
+        blue: 'Blue',
+        purple: 'Purple',
+        dark: 'Dark',
+        custom: 'Custom'
+      }
     }
   }
 };
