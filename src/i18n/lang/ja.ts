@@ -1,9 +1,12 @@
-export default {
+import type en from './en';
+
+const messages: typeof en = {
   common: {
     title: 'ともも',
     year: '年',
     month: '月',
     day: '日',
+    language: '言語',
     copy: 'コピー',
     copySuccess: 'コピーしました！',
     copyFailed: 'コピー失敗。',
@@ -47,7 +50,7 @@ export default {
       titlePlaceholder: 'タイトル（任意）',
       contentPlaceholder: '本文を入力してください。改行ごとに段落になります',
       empty: 'テキストを入力すると、ここに画像が生成されます',
-      count: '全 {count} 枚',
+      count: '全 {{total}} 枚',
       prev: '前の画像',
       next: '次の画像',
       download: 'ダウンロード',
@@ -69,3 +72,5 @@ export default {
     }
   }
 };
+
+export default messages;

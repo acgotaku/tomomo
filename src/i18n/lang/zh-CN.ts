@@ -1,9 +1,12 @@
-export default {
+import type en from './en';
+
+const messages: typeof en = {
   common: {
     title: 'Tomomo',
     year: '年',
     month: '月',
     day: '日',
+    language: '语言',
     copy: '复制',
     copySuccess: '复制成功！',
     copyFailed: '复制失败。',
@@ -47,7 +50,7 @@ export default {
       titlePlaceholder: '标题（可不填）',
       contentPlaceholder: '在这里输入正文，每次换行为一个段落',
       empty: '输入文字后，图片会自动生成在这里',
-      count: '共 {count} 张图片',
+      count: '共 {{total}} 张图片',
       prev: '上一张',
       next: '下一张',
       download: '下载',
@@ -69,3 +72,5 @@ export default {
     }
   }
 };
+
+export default messages;

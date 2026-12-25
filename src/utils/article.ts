@@ -1,4 +1,4 @@
-import { ArticleTheme } from './articleTheme';
+import type { ArticleTheme } from './articleTheme';
 
 /**
  * Typesets a plain text article into fixed size pages and draws them on canvas.
@@ -51,8 +51,7 @@ type Measure = (text: string) => number;
 
 export const PAGE_WIDTH = 1080;
 
-const FONT_FAMILY =
-  '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif';
+const FONT_FAMILY = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif';
 
 const PADDING_X = 73;
 const PADDING_BOTTOM = 73;
@@ -90,8 +89,7 @@ const BODY = {
 const READING_SPEED = 350; // characters per minute
 
 // Combining marks, variation selectors, keycap, emoji modifiers and tags
-const EXTEND =
-  '(?:[\\u0300-\\u036f]|[\\ufe0e\\ufe0f]|\\u20e3|[\\u{1f3fb}-\\u{1f3ff}]|[\\u{e0020}-\\u{e007f}])';
+const EXTEND = '(?:[\\u0300-\\u036f]|[\\ufe0e\\ufe0f]|\\u20e3|[\\u{1f3fb}-\\u{1f3ff}]|[\\u{e0020}-\\u{e007f}])';
 const GRAPHEME = `(?:[\\u{1f1e6}-\\u{1f1ff}]{2}|[^]${EXTEND}*(?:\\u200d[^]${EXTEND}*)*)`;
 // Latin, Greek and Cyrillic words (with adjacent ASCII punctuation) stay whole
 const WORD = `[\\u0021-\\u024f\\u0370-\\u052f]+${EXTEND}*`;
@@ -100,8 +98,7 @@ const graphemeRegex = new RegExp(GRAPHEME, 'gu');
 const unitRegex = new RegExp(`${WORD}|${GRAPHEME}`, 'gu');
 
 // Characters not allowed at the start / end of a line
-const NO_LINE_START =
-  '，。、；：？！”’）》〉」』】〕〗｝］…—～·％‰℃,.!?;:)]}%·、ー々';
+const NO_LINE_START = '，。、；：？！”’）》〉」』】〕〗｝］…—～·％‰℃,.!?;:)]}%·、ー々';
 const NO_LINE_END = '“‘（《〈「『【〔〖｛［([{￥$#';
 
 function split(text: string, regex: RegExp): Array<string> {
@@ -113,21 +110,14 @@ function isSpace(unit: string): boolean {
 }
 
 function canBreakBetween(prev: string, next: string): boolean {
-  return (
-    !NO_LINE_START.includes(next[0]) &&
-    !NO_LINE_END.includes(prev[prev.length - 1])
-  );
+  return !NO_LINE_START.includes(next[0]) && !NO_LINE_END.includes(prev[prev.length - 1]);
 }
 
 function sum(units: Array<string>, measure: Measure): number {
   return units.reduce((total, unit) => total + measure(unit), 0);
 }
 
-function createLine(
-  units: Array<string>,
-  measure: Measure,
-  justify: boolean
-): Line {
+function createLine(units: Array<string>, measure: Measure, justify: boolean): Line {
   const content = units.slice();
   while (content.length && isSpace(content[content.length - 1])) {
     content.pop();
@@ -135,19 +125,9 @@ function createLine(
   return { units: content, width: sum(content, measure), justify };
 }
 
-function breakLines(
-  text: string,
-  maxWidth: number,
-  measure: Measure
-): Array<Line> {
+function breakLines(text: string, maxWidth: number, measure: Measure): Array<Line> {
   // a word wider than a whole line has to be broken
-  const units = split(text, unitRegex).reduce<Array<string>>(
-    (result, unit) =>
-      result.concat(
-        measure(unit) > maxWidth ? split(unit, graphemeRegex) : unit
-      ),
-    []
-  );
+  const units = split(text, unitRegex).reduce<Array<string>>((result, unit) => result.concat(measure(unit) > maxWidth ? split(unit, graphemeRegex) : unit), []);
 
   const lines: Array<Line> = [];
   let current: Array<string> = [];
@@ -206,29 +186,15 @@ const titleFont = (size: number) => font(size, 600);
 const metaFont = font(META.fontSize, 500);
 const bodyFont = font(BODY.fontSize, 400);
 
-function layoutTitle(
-  ctx: CanvasRenderingContext2D,
-  title: string,
-  top: number
-): TitleBlock {
+function layoutTitle(ctx: CanvasRenderingContext2D, title: string, top: number): TitleBlock {
   const extraWidth = (TITLE.barWidth + TITLE.paddingX) * 2;
   const maxWidth = CONTENT_WIDTH + TITLE.offsetX * 2 - extraWidth;
 
   // shrink a long title to fit one line, wrap it when it gets too small
   const fullWidth = createMeasure(ctx, titleFont(TITLE.maxFontSize))(title);
-  const fontSize = Math.max(
-    TITLE.minFontSize,
-    Math.min(
-      TITLE.maxFontSize,
-      Math.floor((TITLE.maxFontSize * maxWidth) / fullWidth)
-    )
-  );
+  const fontSize = Math.max(TITLE.minFontSize, Math.min(TITLE.maxFontSize, Math.floor((TITLE.maxFontSize * maxWidth) / fullWidth)));
   const lineHeight = Math.round(fontSize * TITLE.lineHeight);
-  const lines = breakLines(
-    title,
-    maxWidth,
-    createMeasure(ctx, titleFont(fontSize))
-  ).map((line, index) => ({
+  const lines = breakLines(title, maxWidth, createMeasure(ctx, titleFont(fontSize))).map((line, index) => ({
     ...line,
     justify: false,
     y: top + lineHeight * (index + 0.5)
@@ -259,11 +225,7 @@ function createMetaText(content: string, options: ArticleOptions): string {
   return texts.join(' | ');
 }
 
-export function layoutArticle(
-  ctx: CanvasRenderingContext2D,
-  article: Article,
-  options: ArticleOptions
-): Array<ArticlePage> {
+export function layoutArticle(ctx: CanvasRenderingContext2D, article: Article, options: ArticleOptions): Array<ArticlePage> {
   const { pageHeight } = options;
   const title = article.title.trim();
   const paragraphs = article.content
@@ -277,14 +239,9 @@ export function layoutArticle(
 
   let page: ArticlePage = { lines: [] };
   const pages = [page];
-  const metaText = paragraphs.length
-    ? createMetaText(article.content, options)
-    : '';
+  const metaText = paragraphs.length ? createMetaText(article.content, options) : '';
   // without any heading the first page looks like the following ones
-  let y =
-    title || metaText
-      ? Math.round(pageHeight * FIRST_PAGE_TOP_RATIO)
-      : NEXT_PAGE_TOP;
+  let y = title || metaText ? Math.round(pageHeight * FIRST_PAGE_TOP_RATIO) : NEXT_PAGE_TOP;
 
   if (title) {
     page.title = layoutTitle(ctx, title, y);
@@ -313,12 +270,7 @@ export function layoutArticle(
   return pages;
 }
 
-function drawLine(
-  ctx: CanvasRenderingContext2D,
-  line: PositionedLine,
-  left: number,
-  fontSize: number
-): void {
+function drawLine(ctx: CanvasRenderingContext2D, line: PositionedLine, left: number, fontSize: number): void {
   let gap = 0;
   if (line.justify && line.units.length > 1) {
     gap = (CONTENT_WIDTH - line.width) / (line.units.length - 1);
@@ -335,11 +287,7 @@ function drawLine(
   });
 }
 
-export function drawPage(
-  ctx: CanvasRenderingContext2D,
-  page: ArticlePage,
-  { pageHeight, theme }: ArticleOptions
-): void {
+export function drawPage(ctx: CanvasRenderingContext2D, page: ArticlePage, { pageHeight, theme }: ArticleOptions): void {
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
 
@@ -355,33 +303,16 @@ export function drawPage(
     ctx.fillRect(left, title.top, title.width, title.height);
     ctx.fillStyle = theme.titleBar;
     ctx.fillRect(left, title.top, TITLE.barWidth, title.height);
-    ctx.fillRect(
-      left + title.width - TITLE.barWidth,
-      title.top,
-      TITLE.barWidth,
-      title.height
-    );
+    ctx.fillRect(left + title.width - TITLE.barWidth, title.top, TITLE.barWidth, title.height);
 
     ctx.fillStyle = theme.title;
     ctx.font = titleFont(title.fontSize);
-    title.lines.forEach(line =>
-      drawLine(
-        ctx,
-        line,
-        left + TITLE.barWidth + TITLE.paddingX,
-        title.fontSize
-      )
-    );
+    title.lines.forEach(line => drawLine(ctx, line, left + TITLE.barWidth + TITLE.paddingX, title.fontSize));
   }
 
   if (meta) {
     ctx.fillStyle = theme.meta;
-    ctx.fillRect(
-      PADDING_X,
-      meta.y - META.height / 2,
-      META.barWidth,
-      META.height
-    );
+    ctx.fillRect(PADDING_X, meta.y - META.height / 2, META.barWidth, META.height);
     ctx.font = metaFont;
     ctx.fillText(meta.text, PADDING_X + META.textOffset, meta.y);
   }
@@ -403,10 +334,7 @@ function toBlob(canvas: HTMLCanvasElement): Promise<Blob> {
   });
 }
 
-export async function renderArticle(
-  article: Article,
-  options: ArticleOptions
-): Promise<Array<Blob>> {
+export async function renderArticle(article: Article, options: ArticleOptions): Promise<Array<Blob>> {
   // one canvas is reused, mobile browsers limit the total canvas memory
   const canvas = document.createElement('canvas');
   canvas.width = PAGE_WIDTH;

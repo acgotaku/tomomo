@@ -4,7 +4,8 @@
 html,
 body {
   height: 100%;
-  font-family: 'Open Sans', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue',
+  font-family:
+    'Open Sans', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue',
     'Hiragino Sans GB', 'WenQuanYi Micro Hei', Arial, sans-serif;
   color: var(--color-main);
   font-size: 16px;
@@ -18,4 +19,8 @@ a {
   &:hover {
     color: var(--color-main);
   }
+}
+
+#root {
+  height: 100%;
 }

@@ -4,6 +4,7 @@ export default {
     year: 'Year',
     month: 'Month',
     day: 'Day',
+    language: 'Language',
     copy: 'Copy',
     copySuccess: 'Copy successfully!',
     copyFailed: 'Copy failed.',
@@ -45,10 +46,9 @@ export default {
     textImage: {
       title: 'Text to Image',
       titlePlaceholder: 'Title (optional)',
-      contentPlaceholder:
-        'Enter the article here. Each line becomes a paragraph',
+      contentPlaceholder: 'Enter the article here. Each line becomes a paragraph',
       empty: 'Images appear here once you enter some text',
-      count: 'Images: {count}.',
+      count: 'Images: {{total}}.',
       prev: 'Previous',
       next: 'Next',
       download: 'Download',

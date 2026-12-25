@@ -1,0 +1,22 @@
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.column {
+  width: 400px;
+  max-width: 100%;
+}
+
+.image {
+  width: 200px;
+  height: 200px;
+}
+
+@media (max-width: 960px) {
+  .container {
+    padding: 8px;
+    flex-direction: column;
+  }
+}
