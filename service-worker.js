@@ -1,32 +1,3 @@
-/**
- * Welcome to your Workbox-powered service worker!
- *
- * You'll need to register this file in your web app and you should
- * disable HTTP caching for this file too.
- * See https://goo.gl/nhQhGp
- *
- * The rest of the code is auto-generated. Please don't update this file
- * directly; instead, make changes to your Workbox build configuration
- * and re-run your build process.
- * See https://goo.gl/2aRDsh
- */
-
-importScripts("https://storage.googleapis.com/workbox-cdn/releases/4.3.1/workbox-sw.js");
-
-importScripts(
-  "/precache-manifest.0287e31489531b7d6f756e91759d44f6.js"
-);
-
-workbox.core.setCacheNameDetails({prefix: "tomomo"});
-
-workbox.core.skipWaiting();
-
-workbox.core.clientsClaim();
-
-/**
- * The workboxSW.precacheAndRoute() method efficiently caches and responds to
- * requests for URLs in the manifest.
- * See https://goo.gl/S9QRab
- */
-self.__precacheManifest = [].concat(self.__precacheManifest || []);
-workbox.precaching.precacheAndRoute(self.__precacheManifest, {});
+if(!self.define){let s,e={};const i=(i,n)=>(i=new URL(i+".js",n).href,e[i]||new Promise(e=>{if("document"in self){const s=document.createElement("script");s.src=i,s.onload=e,document.head.appendChild(s)}else s=i,importScripts(i),e()}).then(()=>{let s=e[i];if(!s)throw new Error(`Module ${i} didn’t register its module`);return s}));self.define=(n,r)=>{const l=s||("document"in self?document.currentScript.src:"")||location.href;if(e[l])return;let o={};const u=s=>i(s,l),a={module:{uri:l},exports:o,require:u};e[l]=Promise.all(n.map(s=>a[s]||u(s))).then(s=>(r(...s),o))}}define(["./workbox-966cd3f6"],function(s){"use strict";s.setCacheNameDetails({prefix:"tomomo"}),self.skipWaiting(),s.clientsClaim(),s.precacheAndRoute([{url:"registerSW.js",revision:"38013143dc2183340ede8bc1c5124507"},{url:"index.html",revision:"e39033b162ab28216cfe2c2e47df64ca"},{url:"favicon.ico",revision:"548d7c51cc23c0d6f9fd53105d8f3ff0"},{url:"assets/width_checker-C8Y3l2Y4.png",revision:null},{url:"assets/view.module-BeRwZkCg.js",revision:null},{url:"assets/view-MiZwAcir.css",revision:null},{url:"assets/text_image-DJd_vM1P.png",revision:null},{url:"assets/qr_code-7kf5_mg4.png",revision:null},{url:"assets/index-DPp3hPlV.js",revision:null},{url:"assets/index-B0tHLXAt.css",revision:null},{url:"assets/hirakana-p8Dp5bbK.png",revision:null},{url:"assets/hirakana-BoqH5-EZ.js",revision:null},{url:"assets/calendar-CxdD1c8f.png",revision:null},{url:"assets/WidthChecker-D5N0pDUB.css",revision:null},{url:"assets/WidthChecker-CEV3Bu4Q.js",revision:null},{url:"assets/TextImage-BpAooDXq.css",revision:null},{url:"assets/TextImage-BKurNLBd.js",revision:null},{url:"assets/QRCode-C8vdyFIz.js",revision:null},{url:"assets/QRCode-C-Vgy8Sh.css",revision:null},{url:"assets/NotFound-D_Kir0o8.css",revision:null},{url:"assets/NotFound-BJrVKInl.js",revision:null},{url:"assets/Home-DmGx8uuU.js",revision:null},{url:"assets/Home-D95GJLkU.css",revision:null},{url:"assets/Hirakana-D0FSyT17.js",revision:null},{url:"assets/Hirakana-C_0TuDUs.css",revision:null},{url:"assets/Calendar-CUJPkul0.css",revision:null},{url:"assets/Calendar-BW0bkpey.js",revision:null},{url:"img/icons/android-chrome-192x192.png",revision:"c9e8a0b3fea42d92aea12e3fb7b0753a"},{url:"img/icons/android-chrome-512x512.png",revision:"ca4c006662aff60f3c5e5c95b02936a4"},{url:"img/icons/android-chrome-maskable-192x192.png",revision:"c9e8a0b3fea42d92aea12e3fb7b0753a"},{url:"img/icons/android-chrome-maskable-512x512.png",revision:"ca4c006662aff60f3c5e5c95b02936a4"},{url:"manifest.json",revision:"4858601d2d1dc27728d6e2631184a800"}],{}),s.cleanupOutdatedCaches(),s.registerRoute(new s.NavigationRoute(s.createHandlerBoundToURL("index.html")))});
+//# sourceMappingURL=service-worker.js.map
+//# sourceMappingURL=service-worker.js.map
