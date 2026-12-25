@@ -50,9 +50,24 @@ export default {
       count: '全 {count} 枚',
       overLimit:
         '小紅書は1投稿につき最大 {limit} 枚です。分割して投稿してください。',
+      prev: '前の画像',
+      next: '次の画像',
       download: 'ダウンロード',
       downloadAll: 'すべてダウンロード',
-      failed: '画像の生成に失敗しました。'
+      failed: '画像の生成に失敗しました。',
+      background: '背景色',
+      display: '表示',
+      showCount: '文字数',
+      showReadingTime: '読了時間',
+      theme: {
+        pink: 'ピンク',
+        beige: 'ベージュ',
+        green: 'グリーン',
+        blue: 'ブルー',
+        purple: 'パープル',
+        dark: 'ダーク',
+        custom: 'カスタム'
+      }
     }
   }
 };

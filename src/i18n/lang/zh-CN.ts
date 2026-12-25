@@ -49,9 +49,24 @@ export default {
       empty: '输入文字后，图片会自动生成在这里',
       count: '共 {count} 张图片',
       overLimit: '小红书每篇笔记最多 {limit} 张，请分篇发布。',
+      prev: '上一张',
+      next: '下一张',
       download: '下载',
       downloadAll: '全部下载',
-      failed: '图片生成失败。'
+      failed: '图片生成失败。',
+      background: '背景色',
+      display: '显示',
+      showCount: '全文字数',
+      showReadingTime: '阅读时间',
+      theme: {
+        pink: '粉白',
+        beige: '米黄',
+        green: '浅绿',
+        blue: '浅蓝',
+        purple: '浅紫',
+        dark: '深色',
+        custom: '自定义'
+      }
     }
   }
 };

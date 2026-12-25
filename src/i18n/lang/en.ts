@@ -51,9 +51,24 @@ export default {
       count: 'Images: {count}.',
       overLimit:
         'Xiaohongshu allows at most {limit} per post, please split the article.',
+      prev: 'Previous',
+      next: 'Next',
       download: 'Download',
       downloadAll: 'Download all',
-      failed: 'Failed to generate images.'
+      failed: 'Failed to generate images.',
+      background: 'Background',
+      display: 'Show',
+      showCount: 'Word count',
+      showReadingTime: 'Reading time',
+      theme: {
+        pink: 'Pink',
+        beige: 'Beige',
+        green: 'Green',
+        blue: 'Blue',
+        purple: 'Purple',
+        dark: 'Dark',
+        custom: 'Custom'
+      }
     }
   }
 };

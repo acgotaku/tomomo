@@ -1,3 +1,5 @@
+import { ArticleTheme } from './articleTheme';
+
 /**
  * Typesets a plain text article into fixed size pages and draws them on canvas.
  */
@@ -38,18 +40,16 @@ export interface Article {
   content: string;
 }
 
+export interface ArticleOptions {
+  pageHeight: number;
+  theme: ArticleTheme;
+  showCount: boolean;
+  showReadingTime: boolean;
+}
+
 type Measure = (text: string) => number;
 
 export const PAGE_WIDTH = 1080;
-
-const COLOR = {
-  background: '#fdfbfc',
-  accent: '#fde9e8',
-  titleBar: '#a81818',
-  title: '#240400',
-  meta: '#654d45',
-  body: '#1f1f1f'
-};
 
 const FONT_FAMILY =
   '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif';
@@ -247,11 +247,24 @@ export function countCharacters(content: string): number {
   return split(content, unitRegex).filter(unit => !isSpace(unit)).length;
 }
 
+function createMetaText(content: string, options: ArticleOptions): string {
+  const count = countCharacters(content);
+  const texts: Array<string> = [];
+  if (options.showCount) {
+    texts.push(`全文${count}字`);
+  }
+  if (options.showReadingTime) {
+    texts.push(`阅读需${Math.ceil(count / READING_SPEED)}分钟`);
+  }
+  return texts.join(' | ');
+}
+
 export function layoutArticle(
   ctx: CanvasRenderingContext2D,
   article: Article,
-  pageHeight: number
+  options: ArticleOptions
 ): Array<ArticlePage> {
+  const { pageHeight } = options;
   const title = article.title.trim();
   const paragraphs = article.content
     .split(/\r\n|\r|\n/)
@@ -264,20 +277,22 @@ export function layoutArticle(
 
   let page: ArticlePage = { lines: [] };
   const pages = [page];
-  let y = Math.round(pageHeight * FIRST_PAGE_TOP_RATIO);
+  const metaText = paragraphs.length
+    ? createMetaText(article.content, options)
+    : '';
+  // without any heading the first page looks like the following ones
+  let y =
+    title || metaText
+      ? Math.round(pageHeight * FIRST_PAGE_TOP_RATIO)
+      : NEXT_PAGE_TOP;
 
   if (title) {
     page.title = layoutTitle(ctx, title, y);
     y += page.title.height + TITLE.marginBottom - META.height / 2;
   }
 
-  if (paragraphs.length) {
-    const count = countCharacters(article.content);
-    const minutes = Math.ceil(count / READING_SPEED);
-    page.meta = {
-      text: `全文${count}字 | 阅读需${minutes}分钟`,
-      y: y + META.height / 2
-    };
+  if (metaText) {
+    page.meta = { text: metaText, y: y + META.height / 2 };
     y += META.height + META.marginBottom;
   }
 
@@ -323,22 +338,22 @@ function drawLine(
 export function drawPage(
   ctx: CanvasRenderingContext2D,
   page: ArticlePage,
-  pageHeight: number
+  { pageHeight, theme }: ArticleOptions
 ): void {
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
 
-  ctx.fillStyle = COLOR.background;
+  ctx.fillStyle = theme.background;
   ctx.fillRect(0, 0, PAGE_WIDTH, pageHeight);
-  ctx.fillStyle = COLOR.accent;
+  ctx.fillStyle = theme.accent;
   ctx.fillRect(0, 0, PAGE_WIDTH, TOP_BAR_HEIGHT);
 
   const { title, meta } = page;
   if (title) {
     const left = PADDING_X - TITLE.offsetX;
-    ctx.fillStyle = COLOR.accent;
+    ctx.fillStyle = theme.accent;
     ctx.fillRect(left, title.top, title.width, title.height);
-    ctx.fillStyle = COLOR.titleBar;
+    ctx.fillStyle = theme.titleBar;
     ctx.fillRect(left, title.top, TITLE.barWidth, title.height);
     ctx.fillRect(
       left + title.width - TITLE.barWidth,
@@ -347,7 +362,7 @@ export function drawPage(
       title.height
     );
 
-    ctx.fillStyle = COLOR.title;
+    ctx.fillStyle = theme.title;
     ctx.font = titleFont(title.fontSize);
     title.lines.forEach(line =>
       drawLine(
@@ -360,7 +375,7 @@ export function drawPage(
   }
 
   if (meta) {
-    ctx.fillStyle = COLOR.meta;
+    ctx.fillStyle = theme.meta;
     ctx.fillRect(
       PADDING_X,
       meta.y - META.height / 2,
@@ -371,7 +386,7 @@ export function drawPage(
     ctx.fillText(meta.text, PADDING_X + META.textOffset, meta.y);
   }
 
-  ctx.fillStyle = COLOR.body;
+  ctx.fillStyle = theme.body;
   ctx.font = bodyFont;
   page.lines.forEach(line => drawLine(ctx, line, PADDING_X, BODY.fontSize));
 }
@@ -390,17 +405,17 @@ function toBlob(canvas: HTMLCanvasElement): Promise<Blob> {
 
 export async function renderArticle(
   article: Article,
-  pageHeight: number
+  options: ArticleOptions
 ): Promise<Array<Blob>> {
   // one canvas is reused, mobile browsers limit the total canvas memory
   const canvas = document.createElement('canvas');
   canvas.width = PAGE_WIDTH;
-  canvas.height = pageHeight;
+  canvas.height = options.pageHeight;
   const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
 
   const blobs: Array<Blob> = [];
-  for (const page of layoutArticle(ctx, article, pageHeight)) {
-    drawPage(ctx, page, pageHeight);
+  for (const page of layoutArticle(ctx, article, options)) {
+    drawPage(ctx, page, options);
     blobs.push(await toBlob(canvas));
   }
   return blobs;
