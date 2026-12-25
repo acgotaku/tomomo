@@ -1,10 +1,21 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import '@/i18n';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router';
 import App from '@/App';
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!;
+const app = (
   <StrictMode>
-    <App />
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </StrictMode>
 );
+
+// The HTML can belong to another page: 404.html is served for unknown URLs,
+// and nothing is prerendered during development.
+if (root.dataset.path === location.pathname) {
+  hydrateRoot(root, app);
+} else {
+  createRoot(root).render(app);
+}

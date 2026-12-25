@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Select } from '@/components';
+import { useToday } from '@/hooks/useToday';
 import viewStyles from '@/styles/view.module.css';
 import {
   createCalendarState,
+  emptyCalendarState,
   eraInfo,
   eras,
   syncJapanYear,
@@ -14,23 +16,34 @@ import {
 import DateInputs, { type DateField } from './DateInputs';
 import styles from './calendar.module.css';
 
+const pendingValidity = {
+  japanYear: true,
+  westYear: true,
+  month: true,
+  day: true
+};
+
 const Calendar = () => {
   const { t } = useTranslation();
-  const [state, setState] = useState(() => createCalendarState(new Date()));
-  const validity = validate(state);
+  const today = useToday();
+  const [edited, setEdited] = useState<CalendarState | null>(null);
+  // empty until the current date is known
+  const state =
+    edited ?? (today ? createCalendarState(today) : emptyCalendarState);
+  const validity = today ? validate(state) : pendingValidity;
   const { era, japanYear, westYear, month, day } = state;
 
   const updateJapan = (changes: Partial<CalendarState>) =>
-    setState(prev => syncWestYear({ ...prev, ...changes }));
+    setEdited(syncWestYear({ ...state, ...changes }));
   const updateWest = (changes: Partial<CalendarState>) =>
-    setState(prev => syncJapanYear({ ...prev, ...changes }));
+    setEdited(syncJapanYear({ ...state, ...changes }));
 
   return (
     <div className={viewStyles.view}>
-      <h2 className={viewStyles.title}>{t('views.calendar.title')}</h2>
+      <h1 className={viewStyles.title}>{t('views.calendar.title')}</h1>
       <div className={styles.container}>
         <section>
-          <h3 className={styles.subtitle}>{t('views.calendar.japan')}</h3>
+          <h2 className={styles.subtitle}>{t('views.calendar.japan')}</h2>
           <div className={styles.japan}>
             <Select
               className={styles.era}
@@ -52,7 +65,7 @@ const Calendar = () => {
           </div>
         </section>
         <section>
-          <h3 className={styles.subtitle}>{t('views.calendar.west')}</h3>
+          <h2 className={styles.subtitle}>{t('views.calendar.west')}</h2>
           <DateInputs
             values={{ year: westYear, month, day }}
             validity={{ ...validity, year: validity.westYear }}

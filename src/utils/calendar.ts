@@ -89,12 +89,16 @@ export function syncJapanYear(state: CalendarState): CalendarState {
   return { ...state, era, japanYear: String(year - eraInfo[era].baseYear) };
 }
 
-export function createCalendarState(date: Date): CalendarState {
-  return syncJapanYear({
-    era: 'reiwa',
-    japanYear: '1',
-    westYear: String(date.getFullYear()),
-    month: String(date.getMonth() + 1),
-    day: String(date.getDate())
-  });
+export const emptyCalendarState: CalendarState = {
+  era: 'reiwa',
+  japanYear: '',
+  westYear: '',
+  month: '',
+  day: ''
+};
+
+/** @param today formatted as `year-month-day` */
+export function createCalendarState(today: string): CalendarState {
+  const [westYear, month, day] = today.split('-');
+  return syncJapanYear({ ...emptyCalendarState, westYear, month, day });
 }

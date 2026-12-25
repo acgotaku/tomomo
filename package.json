@@ -6,7 +6,7 @@
   "packageManager": "pnpm@10.11.0",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build --ssr src/entry-server.tsx && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
