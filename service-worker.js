@@ -14,7 +14,7 @@
 importScripts("https://storage.googleapis.com/workbox-cdn/releases/4.3.1/workbox-sw.js");
 
 importScripts(
-  "/precache-manifest.7475889e897e9f78f550f4d5835243e5.js"
+  "/precache-manifest.0287e31489531b7d6f756e91759d44f6.js"
 );
 
 workbox.core.setCacheNameDetails({prefix: "tomomo"});
