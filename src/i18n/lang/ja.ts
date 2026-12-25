@@ -41,6 +41,18 @@ export default {
     },
     qrcode: {
       title: 'QRコード作成'
+    },
+    textImage: {
+      title: '小紅書（RED）用テキスト画像作成',
+      titlePlaceholder: 'タイトル（任意）',
+      contentPlaceholder: '本文を入力してください。改行ごとに段落になります',
+      empty: 'テキストを入力すると、ここに画像が生成されます',
+      count: '全 {count} 枚',
+      overLimit:
+        '小紅書は1投稿につき最大 {limit} 枚です。分割して投稿してください。',
+      download: 'ダウンロード',
+      downloadAll: 'すべてダウンロード',
+      failed: '画像の生成に失敗しました。'
     }
   }
 };

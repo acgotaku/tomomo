@@ -7,6 +7,8 @@ const Hirakana = () =>
   import(/* webpackChunkName: "hirakana" */ '@/views/Hirakana.vue');
 const QRCode = () =>
   import(/* webpackChunkName: "qrcode" */ '@/views/QRCode.vue');
+const TextImage = () =>
+  import(/* webpackChunkName: "text_image" */ '@/views/TextImage.vue');
 const WidthChecker = () =>
   import(/* webpackChunkName: "width_checker" */ '@/views/WidthChecker.vue');
 const NotFound = () =>
@@ -34,6 +36,11 @@ const routes: Array<RouteConfig> = [
     path: '/qrcode',
     name: 'QRCode',
     component: QRCode
+  },
+  {
+    path: '/text_image',
+    name: 'textImage',
+    component: TextImage
   },
   {
     path: '/width_checker',

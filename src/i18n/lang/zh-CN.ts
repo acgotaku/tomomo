@@ -41,6 +41,17 @@ export default {
     },
     qrcode: {
       title: '二维码生成器'
+    },
+    textImage: {
+      title: '小红书文字转图片',
+      titlePlaceholder: '标题（可不填）',
+      contentPlaceholder: '在这里输入正文，每次换行为一个段落',
+      empty: '输入文字后，图片会自动生成在这里',
+      count: '共 {count} 张图片',
+      overLimit: '小红书每篇笔记最多 {limit} 张，请分篇发布。',
+      download: '下载',
+      downloadAll: '全部下载',
+      failed: '图片生成失败。'
     }
   }
 };

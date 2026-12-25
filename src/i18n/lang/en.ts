@@ -41,6 +41,19 @@ export default {
     },
     qrcode: {
       title: 'QR Code Generator'
+    },
+    textImage: {
+      title: 'Text to Xiaohongshu Images',
+      titlePlaceholder: 'Title (optional)',
+      contentPlaceholder:
+        'Enter the article here. Each line becomes a paragraph',
+      empty: 'Images appear here once you enter some text',
+      count: 'Images: {count}.',
+      overLimit:
+        'Xiaohongshu allows at most {limit} per post, please split the article.',
+      download: 'Download',
+      downloadAll: 'Download all',
+      failed: 'Failed to generate images.'
     }
   }
 };
