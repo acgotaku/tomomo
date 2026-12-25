@@ -84,11 +84,8 @@
             {{ $t('views.textImage.empty') }}
           </p>
           <template v-else>
-            <p :class="{ [$style.hint]: true, [$style.warning]: isOverLimit }">
+            <p :class="$style.hint">
               {{ $t('views.textImage.count', { count: images.length }) }}
-              <template v-if="isOverLimit">
-                {{ $t('views.textImage.overLimit', { limit: maxImages }) }}
-              </template>
             </p>
             <div :class="$style.carousel">
               <div
@@ -161,8 +158,6 @@ const RENDER_DELAY = 300;
 const DOWNLOAD_INTERVAL = 300;
 // the carousel has settled when no scroll event fires for this long
 const SCROLL_END_DELAY = 100;
-// Xiaohongshu accepts at most 18 images per post
-const MAX_IMAGES = 18;
 
 @Component({
   components: {
@@ -192,8 +187,6 @@ export default class TextImage extends Vue {
   // the images are outdated or being downloaded
   busy = false;
 
-  maxImages = MAX_IMAGES;
-
   pageWidth = PAGE_WIDTH;
 
   // index of the image shown in the carousel
@@ -204,10 +197,6 @@ export default class TextImage extends Vue {
   scrollTimer = 0;
 
   renderId = 0;
-
-  get isOverLimit(): boolean {
-    return this.images.length > MAX_IMAGES;
-  }
 
   get sizeOptions(): Array<OptionItem> {
     return [
@@ -416,10 +405,6 @@ export default class TextImage extends Vue {
   .hint {
     margin-bottom: 16px;
     color: var(--color-tertiary);
-
-    &.warning {
-      color: var(--color-danger);
-    }
   }
 
   .carousel {

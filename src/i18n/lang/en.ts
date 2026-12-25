@@ -43,14 +43,12 @@ export default {
       title: 'QR Code Generator'
     },
     textImage: {
-      title: 'Text to Xiaohongshu Images',
+      title: 'Text to Image',
       titlePlaceholder: 'Title (optional)',
       contentPlaceholder:
         'Enter the article here. Each line becomes a paragraph',
       empty: 'Images appear here once you enter some text',
       count: 'Images: {count}.',
-      overLimit:
-        'Xiaohongshu allows at most {limit} per post, please split the article.',
       prev: 'Previous',
       next: 'Next',
       download: 'Download',
