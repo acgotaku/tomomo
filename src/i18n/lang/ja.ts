@@ -16,8 +16,13 @@ const messages: typeof en = {
     }
   },
   views: {
+    home: {
+      title: 'Tomomo - 無料オンラインツール',
+      description: '和暦西暦変換、ひらがな・カタカナ変換、全角半角チェッカー、QRコード作成、テキスト画像作成が使える無料のオンラインツールです。'
+    },
     calendar: {
       title: '和暦西暦変換',
+      description: '令和・平成・昭和・大正・明治の和暦と西暦を相互に変換します。日付から元号を自動で判定し、元号の開始日も確認できます。',
       japan: '和暦',
       west: '西暦',
       era: {
@@ -34,19 +39,23 @@ const messages: typeof en = {
     },
     hirakana: {
       title: '文字を変換する',
+      description: 'ひらがなとカタカナ、全角と半角をブラウザ上で相互に変換できる無料ツールです。変換結果はワンクリックでコピーできます。',
       style: {
         hiragana: 'ひらがな',
         katakana: 'カタカナ'
       }
     },
     widthChecker: {
-      title: '全角半角チェッカー'
+      title: '全角半角チェッカー',
+      description: '文章に含まれる全角文字と半角文字をチェックします。入力するとすぐに該当する文字がハイライト表示されます。'
     },
     qrcode: {
-      title: 'QRコード作成'
+      title: 'QRコード作成',
+      description: 'テキストやURLからQRコードを無料で作成できます。入力するとブラウザ上ですぐに生成されます。'
     },
     textImage: {
       title: 'テキスト画像作成',
+      description: '文章を読みやすくレイアウトした画像に変換します。長い文章は自動でページ分割され、背景色とサイズを選んでPNGで保存できます。',
       titlePlaceholder: 'タイトル（任意）',
       contentPlaceholder: '本文を入力してください。改行ごとに段落になります',
       empty: 'テキストを入力すると、ここに画像が生成されます',

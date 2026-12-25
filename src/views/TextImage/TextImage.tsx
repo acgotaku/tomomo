@@ -91,7 +91,7 @@ const TextImage = () => {
 
   return (
     <div className={viewStyles.view}>
-      <h2 className={viewStyles.title}>{t('views.textImage.title')}</h2>
+      <h1 className={viewStyles.title}>{t('views.textImage.title')}</h1>
       <div className={styles.container}>
         <div className={styles.origin}>
           <Input

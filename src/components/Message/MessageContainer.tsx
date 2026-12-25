@@ -12,7 +12,7 @@ const icons = {
 };
 
 const MessageContainer = () => {
-  const messages = useSyncExternalStore(subscribe, getMessages);
+  const messages = useSyncExternalStore(subscribe, getMessages, getMessages);
 
   return (
     <div className={styles.container} role="status">

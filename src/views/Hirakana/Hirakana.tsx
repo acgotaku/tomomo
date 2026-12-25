@@ -23,7 +23,7 @@ const Hirakana = () => {
 
   return (
     <div className={viewStyles.view}>
-      <h2 className={viewStyles.title}>{t('views.hirakana.title')}</h2>
+      <h1 className={viewStyles.title}>{t('views.hirakana.title')}</h1>
       <div className={styles.container}>
         <div className={styles.column}>
           <Textarea

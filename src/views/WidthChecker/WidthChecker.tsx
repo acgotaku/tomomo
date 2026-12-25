@@ -12,7 +12,7 @@ const WidthChecker = () => {
 
   return (
     <div className={viewStyles.view}>
-      <h2 className={viewStyles.title}>{t('views.widthChecker.title')}</h2>
+      <h1 className={viewStyles.title}>{t('views.widthChecker.title')}</h1>
       <div className={styles.container}>
         <div className={styles.column}>
           <Textarea

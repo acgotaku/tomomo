@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 import { Textarea } from '@/components';
+import { useHydrated } from '@/hooks/useHydrated';
 import viewStyles from '@/styles/view.module.css';
 import styles from './qrcode.module.css';
 
@@ -20,7 +21,9 @@ async function createQRCode(text: string): Promise<string> {
 const QRCode = () => {
   const { t } = useTranslation();
   const [searchParams] = useSearchParams();
-  const [text, setText] = useState(searchParams.get('text') ?? '');
+  const hydrated = useHydrated();
+  const [edited, setEdited] = useState<string | null>(null);
+  const text = edited ?? ((hydrated && searchParams.get('text')) || '');
   const [url, setURL] = useState('');
 
   useEffect(() => {
@@ -37,14 +40,14 @@ const QRCode = () => {
 
   return (
     <div className={viewStyles.view}>
-      <h2 className={viewStyles.title}>{t('views.qrcode.title')}</h2>
+      <h1 className={viewStyles.title}>{t('views.qrcode.title')}</h1>
       <div className={styles.container}>
         <div className={styles.column}>
           <Textarea
             rows={8}
             aria-label={t('views.qrcode.title')}
             value={text}
-            onChange={event => setText(event.target.value)}
+            onChange={event => setEdited(event.target.value)}
           />
         </div>
         <div className={styles.image}>
