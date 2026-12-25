@@ -1,0 +1,50 @@
+.container {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  max-width: 768px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px 0 var(--color-border);
+  background-color: var(--color-bg);
+  /* slides in, stays for about 3 seconds and is removed when it ends */
+  animation: message 3.6s ease-in-out forwards;
+}
+
+@keyframes message {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+
+  8%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  fill: currentColor;
+}
+
+.text {
+  margin-left: 8px;
+}

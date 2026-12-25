@@ -1,190 +1,12 @@
-const fullWidthKanaArray = [
-  '。',
-  '「',
-  '」',
-  '、',
-  '・',
-  'ヲ',
-  'ァ',
-  'ィ',
-  'ゥ',
-  'ェ',
-  'ォ',
-  'ャ',
-  'ュ',
-  'ョ',
-  'ッ',
-  'ー',
-  'ア',
-  'イ',
-  'ウ',
-  'エ',
-  'オ',
-  'カ',
-  'キ',
-  'ク',
-  'ケ',
-  'コ',
-  'サ',
-  'シ',
-  'ス',
-  'セ',
-  'ソ',
-  'タ',
-  'チ',
-  'ツ',
-  'テ',
-  'ト',
-  'ナ',
-  'ニ',
-  'ヌ',
-  'ネ',
-  'ノ',
-  'ハ',
-  'ヒ',
-  'フ',
-  'ヘ',
-  'ホ',
-  'マ',
-  'ミ',
-  'ム',
-  'メ',
-  'モ',
-  'ヤ',
-  'ユ',
-  'ヨ',
-  'ラ',
-  'リ',
-  'ル',
-  'レ',
-  'ロ',
-  'ワ',
-  'ン',
-  '゛',
-  '゜',
-  'ヺ',
-  'ヴ',
-  'ガ',
-  'ギ',
-  'グ',
-  'ゲ',
-  'ゴ',
-  'ザ',
-  'ジ',
-  'ズ',
-  'ゼ',
-  'ゾ',
-  'ダ',
-  'ヂ',
-  'ヅ',
-  'デ',
-  'ド',
-  'バ',
-  'パ',
-  'ビ',
-  'ピ',
-  'ブ',
-  'プ',
-  'ベ',
-  'ペ',
-  'ボ',
-  'ポ',
-  'ヷ'
-];
+import type { Width } from './width';
 
-export const halfWidthKanaArray = [
-  '｡',
-  '｢',
-  '｣',
-  '､',
-  '･',
-  'ｦ',
-  'ｧ',
-  'ｨ',
-  'ｩ',
-  'ｪ',
-  'ｫ',
-  'ｬ',
-  'ｭ',
-  'ｮ',
-  'ｯ',
-  'ｰ',
-  'ｱ',
-  'ｲ',
-  'ｳ',
-  'ｴ',
-  'ｵ',
-  'ｶ',
-  'ｷ',
-  'ｸ',
-  'ｹ',
-  'ｺ',
-  'ｻ',
-  'ｼ',
-  'ｽ',
-  'ｾ',
-  'ｿ',
-  'ﾀ',
-  'ﾁ',
-  'ﾂ',
-  'ﾃ',
-  'ﾄ',
-  'ﾅ',
-  'ﾆ',
-  'ﾇ',
-  'ﾈ',
-  'ﾉ',
-  'ﾊ',
-  'ﾋ',
-  'ﾌ',
-  'ﾍ',
-  'ﾎ',
-  'ﾏ',
-  'ﾐ',
-  'ﾑ',
-  'ﾒ',
-  'ﾓ',
-  'ﾔ',
-  'ﾕ',
-  'ﾖ',
-  'ﾗ',
-  'ﾘ',
-  'ﾙ',
-  'ﾚ',
-  'ﾛ',
-  'ﾜ',
-  'ﾝ',
-  'ﾞ',
-  'ﾟ',
-  'ｦﾞ',
-  'ｳﾞ',
-  'ｶﾞ',
-  'ｷﾞ',
-  'ｸﾞ',
-  'ｹﾞ',
-  'ｺﾞ',
-  'ｻﾞ',
-  'ｼﾞ',
-  'ｽﾞ',
-  'ｾﾞ',
-  'ｿﾞ',
-  'ﾀﾞ',
-  'ﾁﾞ',
-  'ﾂﾞ',
-  'ﾃﾞ',
-  'ﾄﾞ',
-  'ﾊﾞ',
-  'ﾊﾟ',
-  'ﾋﾞ',
-  'ﾋﾟ',
-  'ﾌﾞ',
-  'ﾌﾟ',
-  'ﾍﾞ',
-  'ﾍﾟ',
-  'ﾎﾞ',
-  'ﾎﾟ',
-  'ﾜﾞ'
-];
+export type { Width };
+
+export type KanaStyle = 'hiragana' | 'katakana';
+
+const fullWidthKanaArray = ['。', '「', '」', '、', '・', 'ヲ', 'ァ', 'ィ', 'ゥ', 'ェ', 'ォ', 'ャ', 'ュ', 'ョ', 'ッ', 'ー', 'ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'キ', 'ク', 'ケ', 'コ', 'サ', 'シ', 'ス', 'セ', 'ソ', 'タ', 'チ', 'ツ', 'テ', 'ト', 'ナ', 'ニ', 'ヌ', 'ネ', 'ノ', 'ハ', 'ヒ', 'フ', 'ヘ', 'ホ', 'マ', 'ミ', 'ム', 'メ', 'モ', 'ヤ', 'ユ', 'ヨ', 'ラ', 'リ', 'ル', 'レ', 'ロ', 'ワ', 'ン', '゛', '゜', 'ヺ', 'ヴ', 'ガ', 'ギ', 'グ', 'ゲ', 'ゴ', 'ザ', 'ジ', 'ズ', 'ゼ', 'ゾ', 'ダ', 'ヂ', 'ヅ', 'デ', 'ド', 'バ', 'パ', 'ビ', 'ピ', 'ブ', 'プ', 'ベ', 'ペ', 'ボ', 'ポ', 'ヷ'];
+
+export const halfWidthKanaArray = ['｡', '｢', '｣', '､', '･', 'ｦ', 'ｧ', 'ｨ', 'ｩ', 'ｪ', 'ｫ', 'ｬ', 'ｭ', 'ｮ', 'ｯ', 'ｰ', 'ｱ', 'ｲ', 'ｳ', 'ｴ', 'ｵ', 'ｶ', 'ｷ', 'ｸ', 'ｹ', 'ｺ', 'ｻ', 'ｼ', 'ｽ', 'ｾ', 'ｿ', 'ﾀ', 'ﾁ', 'ﾂ', 'ﾃ', 'ﾄ', 'ﾅ', 'ﾆ', 'ﾇ', 'ﾈ', 'ﾉ', 'ﾊ', 'ﾋ', 'ﾌ', 'ﾍ', 'ﾎ', 'ﾏ', 'ﾐ', 'ﾑ', 'ﾒ', 'ﾓ', 'ﾔ', 'ﾕ', 'ﾖ', 'ﾗ', 'ﾘ', 'ﾙ', 'ﾚ', 'ﾛ', 'ﾜ', 'ﾝ', 'ﾞ', 'ﾟ', 'ｦﾞ', 'ｳﾞ', 'ｶﾞ', 'ｷﾞ', 'ｸﾞ', 'ｹﾞ', 'ｺﾞ', 'ｻﾞ', 'ｼﾞ', 'ｽﾞ', 'ｾﾞ', 'ｿﾞ', 'ﾀﾞ', 'ﾁﾞ', 'ﾂﾞ', 'ﾃﾞ', 'ﾄﾞ', 'ﾊﾞ', 'ﾊﾟ', 'ﾋﾞ', 'ﾋﾟ', 'ﾌﾞ', 'ﾌﾟ', 'ﾍﾞ', 'ﾍﾟ', 'ﾎﾞ', 'ﾎﾟ', 'ﾜﾞ'];
 
 function toHalfWidth(str: string): string {
   str = toHalfWidthASCII(str);
@@ -199,15 +21,11 @@ function toFullWidth(str: string): string {
 }
 
 function toHalfWidthASCII(ascii: string): string {
-  return ascii.replace(/[Ａ-Ｚａ-ｚ０-９！-～]/g, s =>
-    String.fromCharCode(s.charCodeAt(0) - 0xfee0)
-  );
+  return ascii.replace(/[Ａ-Ｚａ-ｚ０-９！-～]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xfee0));
 }
 
 function toFullWidthASCII(ascii: string): string {
-  return ascii.replace(/[A-Za-z0-9!-~]/g, s =>
-    String.fromCharCode(s.charCodeAt(0) + 0xfee0)
-  );
+  return ascii.replace(/[A-Za-z0-9!-~]/g, s => String.fromCharCode(s.charCodeAt(0) + 0xfee0));
 }
 
 function toHalfWidthKana(kana: string): string {
@@ -238,9 +56,9 @@ function hiraToKana(hira: string): string {
   });
 }
 
-export default {
-  toHalfWidth,
-  toFullWidth,
-  kanaToHira,
-  hiraToKana
-};
+/** Converts between hiragana and katakana, and unifies the width. */
+export function convertKana(text: string, style: KanaStyle, width: Width): string {
+  const fullWidthText = toFullWidth(text);
+  const converted = style === 'katakana' ? hiraToKana(fullWidthText) : kanaToHira(fullWidthText);
+  return width === 'full' ? toFullWidth(converted) : toHalfWidth(converted);
+}
