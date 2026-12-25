@@ -1,1 +1,0 @@
-import{n,r}from"./index-DPp3hPlV.js";var e={notFound:`_notFound_a0mt5_1`,title:`_title_a0mt5_10`,button:`_button_a0mt5_15`},t=n(),i=()=>t.jsxs(`div`,{className:e.notFound,children:[t.jsx(`h1`,{className:e.title,children:`404`}),t.jsx(`p`,{children:`Error 404 - Not found`}),t.jsx(r,{to:`/`,className:e.button,children:`Back Home`})]});export{i as default};

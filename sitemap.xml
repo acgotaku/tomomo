@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://tomomo.org/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomomo.org/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tomomo.org/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tomomo.org/zh-CN/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomomo.org/"/>
+  </url>
+  <url>
+    <loc>https://tomomo.org/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomomo.org/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tomomo.org/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tomomo.org/zh-CN/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomomo.org/"/>
+  </url>
+  <url>
+    <loc>https://tomomo.org/zh-CN/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomomo.org/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tomomo.org/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tomomo.org/zh-CN/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomomo.org/"/>
+  </url>
+  <url>
+    <loc>https://tomomo.org/calendar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomomo.org/calendar"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tomomo.org/ja/calendar"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tomomo.org/zh-CN/calendar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomomo.org/calendar"/>
+  </url>
+  <url>
+    <loc>https://tomomo.org/ja/calendar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomomo.org/calendar"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tomomo.org/ja/calendar"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tomomo.org/zh-CN/calendar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomomo.org/calendar"/>
+  </url>
+  <url>
+    <loc>https://tomomo.org/zh-CN/calendar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomomo.org/calendar"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tomomo.org/ja/calendar"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tomomo.org/zh-CN/calendar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomomo.org/calendar"/>
+  </url>
+  <url>
+    <loc>https://tomomo.org/hirakana</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomomo.org/hirakana"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tomomo.org/ja/hirakana"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tomomo.org/zh-CN/hirakana"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomomo.org/hirakana"/>
+  </url>
+  <url>
+    <loc>https://tomomo.org/ja/hirakana</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomomo.org/hirakana"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tomomo.org/ja/hirakana"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tomomo.org/zh-CN/hirakana"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomomo.org/hirakana"/>
+  </url>
+  <url>
+    <loc>https://tomomo.org/zh-CN/hirakana</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomomo.org/hirakana"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tomomo.org/ja/hirakana"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tomomo.org/zh-CN/hirakana"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomomo.org/hirakana"/>
+  </url>
+  <url>
+    <loc>https://tomomo.org/width_checker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomomo.org/width_checker"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tomomo.org/ja/width_checker"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tomomo.org/zh-CN/width_checker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomomo.org/width_checker"/>
+  </url>
+  <url>
+    <loc>https://tomomo.org/ja/width_checker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomomo.org/width_checker"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tomomo.org/ja/width_checker"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tomomo.org/zh-CN/width_checker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomomo.org/width_checker"/>
+  </url>
+  <url>
+    <loc>https://tomomo.org/zh-CN/width_checker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomomo.org/width_checker"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tomomo.org/ja/width_checker"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tomomo.org/zh-CN/width_checker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomomo.org/width_checker"/>
+  </url>
+  <url>
+    <loc>https://tomomo.org/qrcode</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomomo.org/qrcode"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tomomo.org/ja/qrcode"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tomomo.org/zh-CN/qrcode"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomomo.org/qrcode"/>
+  </url>
+  <url>
+    <loc>https://tomomo.org/ja/qrcode</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomomo.org/qrcode"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tomomo.org/ja/qrcode"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tomomo.org/zh-CN/qrcode"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomomo.org/qrcode"/>
+  </url>
+  <url>
+    <loc>https://tomomo.org/zh-CN/qrcode</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomomo.org/qrcode"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tomomo.org/ja/qrcode"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tomomo.org/zh-CN/qrcode"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomomo.org/qrcode"/>
+  </url>
+  <url>
+    <loc>https://tomomo.org/text_image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomomo.org/text_image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tomomo.org/ja/text_image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tomomo.org/zh-CN/text_image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomomo.org/text_image"/>
+  </url>
+  <url>
+    <loc>https://tomomo.org/ja/text_image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomomo.org/text_image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tomomo.org/ja/text_image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tomomo.org/zh-CN/text_image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomomo.org/text_image"/>
+  </url>
+  <url>
+    <loc>https://tomomo.org/zh-CN/text_image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomomo.org/text_image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tomomo.org/ja/text_image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tomomo.org/zh-CN/text_image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomomo.org/text_image"/>
+  </url>
+</urlset>
