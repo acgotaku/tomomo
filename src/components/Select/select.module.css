@@ -1,0 +1,11 @@
+.select {
+  position: relative;
+  width: 100%;
+  border-radius: 4px;
+  padding: 5px 8px;
+  line-height: 20px;
+  border: 1px solid var(--color-border);
+  color: var(--color-main);
+  appearance: none;
+  background: right 4px center / 16px no-repeat url('@/assets/down.svg');
+}

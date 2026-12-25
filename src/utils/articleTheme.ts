@@ -8,7 +8,7 @@ export interface ArticleTheme {
   body: string;
 }
 
-export const articleThemes: Record<string, ArticleTheme> = {
+export const articleThemes = {
   pink: {
     background: '#fdfbfc',
     accent: '#fde9e8',
@@ -57,7 +57,9 @@ export const articleThemes: Record<string, ArticleTheme> = {
     meta: '#b9b0ad',
     body: '#e6e6e6'
   }
-};
+} satisfies Record<string, ArticleTheme>;
+
+export type ArticleThemeName = keyof typeof articleThemes;
 
 const DARK_TEXT = '#111111';
 const LIGHT_TEXT = '#ffffff';
@@ -78,9 +80,7 @@ function mix(from: string, to: string, ratio: number): string {
 function luminance(color: string): number {
   const [r, g, b] = toRGB(color).map(value => {
     const channel = value / 255;
-    return channel <= 0.03928
-      ? channel / 12.92
-      : Math.pow((channel + 0.055) / 1.055, 2.4);
+    return channel <= 0.03928 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4);
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
@@ -102,9 +102,7 @@ export function createTheme(background: string): ArticleTheme {
 
   return {
     background,
-    accent: hasSpareContrast
-      ? mix(background, text, 0.08)
-      : mix(background, isLight ? LIGHT_TEXT : DARK_TEXT, 0.15),
+    accent: hasSpareContrast ? mix(background, text, 0.08) : mix(background, isLight ? LIGHT_TEXT : DARK_TEXT, 0.15),
     titleBar: mix(background, text, 0.65),
     title: text,
     meta: mix(background, text, hasSpareContrast ? 0.75 : 1),

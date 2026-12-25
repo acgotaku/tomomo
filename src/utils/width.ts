@@ -1,19 +1,15 @@
 import { halfWidthKanaArray } from './hirakana';
 
+export type Width = 'full' | 'half';
+
 export interface WidthSlice {
-  width: string;
+  width: Width;
   content: string;
 }
 
 export function checkWidth(text: string): Array<WidthSlice> {
-  const halfWidthRegex = new RegExp(
-    `[A-Za-z0-9!-~${halfWidthKanaArray.join('')}]+`,
-    'g'
-  );
-  const fullWidthRegex = new RegExp(
-    `[^A-Za-z0-9!-~${halfWidthKanaArray.join('')}]+`,
-    'g'
-  );
+  const halfWidthRegex = new RegExp(`[A-Za-z0-9!-~${halfWidthKanaArray.join('')}]+`, 'g');
+  const fullWidthRegex = new RegExp(`[^A-Za-z0-9!-~${halfWidthKanaArray.join('')}]+`, 'g');
 
   const halfArray = text.match(halfWidthRegex);
   const fullArray = text.match(fullWidthRegex);

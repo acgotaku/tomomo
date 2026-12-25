@@ -1,0 +1,28 @@
+.container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+}
+
+.column {
+  width: 400px;
+  max-width: 100%;
+}
+
+.options {
+  display: flex;
+  margin: 16px 0;
+}
+
+.select {
+  width: 112px;
+  margin-right: 16px;
+}
+
+@media (max-width: 960px) {
+  .container {
+    padding: 8px;
+    flex-direction: column;
+    align-items: center;
+  }
+}

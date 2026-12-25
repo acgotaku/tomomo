@@ -1,0 +1,16 @@
+.view {
+  position: relative;
+  margin: 0 auto;
+  max-width: 960px;
+}
+
+.title {
+  margin: 24px;
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .title {
+    margin: 16px;
+  }
+}

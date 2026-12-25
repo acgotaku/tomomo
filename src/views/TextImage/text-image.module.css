@@ -1,0 +1,100 @@
+.container {
+  display: flex;
+  align-items: flex-start;
+  padding: 0 16px 32px;
+}
+
+.origin {
+  flex-shrink: 0;
+  width: 400px;
+  max-width: 100%;
+  margin-right: 32px;
+}
+
+.title {
+  margin-bottom: 16px;
+}
+
+.setting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.label {
+  margin-right: 16px;
+  color: var(--color-secondary);
+}
+
+.swatch {
+  width: 28px;
+  height: 28px;
+  margin-right: 8px;
+  border: 2px solid;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.custom {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px 2px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.active {
+  box-shadow:
+    0 0 0 2px var(--color-bg),
+    0 0 0 4px var(--color-primary);
+}
+
+.color {
+  width: 28px;
+  height: 24px;
+  margin-right: 4px;
+  cursor: pointer;
+}
+
+.checkbox {
+  margin-right: 16px;
+  cursor: pointer;
+}
+
+.option {
+  display: flex;
+  margin-top: 16px;
+}
+
+.select {
+  width: 180px;
+  margin-right: 16px;
+}
+
+.result {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.hint {
+  margin-bottom: 16px;
+  color: var(--color-tertiary);
+}
+
+@media (max-width: 960px) {
+  .container {
+    padding: 8px 8px 32px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .origin {
+    margin: 0 0 24px;
+  }
+
+  .result {
+    width: 100%;
+    max-width: 560px;
+  }
+}
