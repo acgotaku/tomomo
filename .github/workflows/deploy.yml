@@ -10,14 +10,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v1
-      - name: Use Node.js 12.x
-        uses: actions/setup-node@v1
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4 # version comes from packageManager in package.json
+      - name: Use Node.js 24.x
+        uses: actions/setup-node@v4
         with:
-          node-version: 12.x
+          node-version: 24.x
+          cache: pnpm
       - name: Build
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider # webpack 4 on Node.js 17+
         run: |
-          yarn install
-          yarn build
+          pnpm install --frozen-lockfile
+          pnpm build
           cd dist
           ln -s index.html 404.html
       - name: Deploy
