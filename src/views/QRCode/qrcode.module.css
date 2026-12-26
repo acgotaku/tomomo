@@ -77,6 +77,21 @@
   margin-top: 16px;
 }
 
+.details {
+  margin-top: 16px;
+}
+
+/* the browser puts the content in a pseudo-element, which does not pass on the inherited value */
+.details > * {
+  box-sizing: border-box;
+}
+
+.details summary {
+  width: fit-content;
+  color: var(--color-secondary);
+  cursor: pointer;
+}
+
 .resultHeader {
   display: flex;
   align-items: center;

@@ -33,6 +33,17 @@ const Result = ({ label, value }: IResultProps) => {
   );
 };
 
+const RawData = ({ bytes }: { bytes: Uint8Array }) => {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <Result label={t('views.qrcode.rawData')} value={toHex(bytes)} />
+      <Result label={t('views.qrcode.base64')} value={encodeBase64(bytes)} />
+    </>
+  );
+};
+
 const Reader = () => {
   const { t } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -89,18 +100,15 @@ const Reader = () => {
       {content?.text !== undefined && (
         <Result label={t('views.qrcode.text')} value={content.text} />
       )}
-      {content && (content.text === undefined || content.guessed) && (
-        <>
-          <Result
-            label={t('views.qrcode.rawData')}
-            value={toHex(content.bytes)}
-          />
-          <Result
-            label={t('views.qrcode.base64')}
-            value={encodeBase64(content.bytes)}
-          />
-        </>
-      )}
+      {content &&
+        (content.text === undefined || content.guessed ? (
+          <RawData bytes={content.bytes} />
+        ) : (
+          <details className={styles.details}>
+            <summary>{t('views.qrcode.details')}</summary>
+            <RawData bytes={content.bytes} />
+          </details>
+        ))}
     </div>
   );
 };

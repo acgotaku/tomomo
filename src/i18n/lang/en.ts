@@ -66,6 +66,7 @@ export default {
       invalidImage: 'This image cannot be opened.',
       notFound: 'No QR code was found in the image.',
       guessed: 'The code does not name its encoding. The text was read as Shift_JIS, but the content can also be binary data.',
+      details: 'Raw data and Base64',
       rawData: 'Raw data (hex)'
     },
     textImage: {

@@ -28,6 +28,9 @@ const MODE_CHARSETS: Partial<Record<Mode, string>> = {
   hanzi: 'gb18030'
 };
 
+/** The group separator, which ends a field of a GS1 code */
+const SEPARATOR = '\x1d';
+
 class BitReader {
   private position = 0;
 
@@ -93,16 +96,28 @@ function readCharset(reader: BitReader): number {
   return first < 0xc0 ? ((first & 0x3f) << 8) | reader.read(8) : ((first & 0x1f) << 16) | reader.read(16);
 }
 
+/** In GS1 codes, % is the separator between two fields and %% is a percent sign. */
+const restoreSeparators = (bytes: Array<number>) =>
+  Array.from(
+    String.fromCharCode(...bytes).replace(/%%?/g, match => (match === '%' ? SEPARATOR : '%')),
+    char => char.charCodeAt(0)
+  );
+
 /** @returns undefined when the bytes are not a text */
-function decodeText(bytes: Array<number>, charset?: string): string | undefined {
+function decodeText(bytes: Array<number>, charset?: string, gs1 = false): string | undefined {
   if (!charset) {
     return undefined;
   }
   try {
     const text = new TextDecoder(charset, { fatal: true }).decode(new Uint8Array(bytes));
+    // a byte order mark alone is not a text
+    if (bytes.length && !text) {
+      return undefined;
+    }
+    const content = gs1 ? text.replaceAll(SEPARATOR, '') : text;
     // control and private characters only occur in binary data
     // eslint-disable-next-line no-control-regex
-    return /[\0-\x08\x0e-\x1f\x7f\ue000-\uf8ff]/.test(text) ? undefined : text;
+    return /[\0-\x08\x0e-\x1f\x7f\ue000-\uf8ff]/.test(content) ? undefined : text;
   } catch {
     return undefined;
   }
@@ -114,6 +129,7 @@ function readContent(data: Uint8Array, version: number): QRCodeContent {
   // character can be split between them
   const parts: Array<{ bytes: Array<number>; charset?: string }> = [];
   let charset: string | undefined = 'utf-8';
+  let gs1 = false;
 
   while (reader.available >= 4) {
     const indicator = reader.read(4);
@@ -125,10 +141,12 @@ function readContent(data: Uint8Array, version: number): QRCodeContent {
       continue;
     }
     if (indicator === 5) {
-      continue; // a GS1 code
+      gs1 = true;
+      continue;
     }
     if (indicator === 9) {
-      reader.read(8); // the application of an industry code
+      reader.read(8); // the application of an industry code, which has the same separators
+      gs1 = true;
       continue;
     }
     if (indicator === 7) {
@@ -144,7 +162,10 @@ function readContent(data: Uint8Array, version: number): QRCodeContent {
       reader.read(4); // the subset, there is only GB 2312
     }
     const count = reader.read(getCountBits(mode, version));
-    const bytes = readers[mode](reader, count);
+    let bytes = readers[mode](reader, count);
+    if (gs1 && mode === 'alphanumeric') {
+      bytes = restoreSeparators(bytes);
+    }
     const partCharset = MODE_CHARSETS[mode] ?? charset;
     const previous = parts.at(-1);
     if (previous && previous.charset === partCharset) {
@@ -155,7 +176,7 @@ function readContent(data: Uint8Array, version: number): QRCodeContent {
   }
 
   const bytes = new Uint8Array(parts.flatMap(part => part.bytes));
-  const texts = parts.map(part => decodeText(part.bytes, part.charset));
+  const texts = parts.map(part => decodeText(part.bytes, part.charset, gs1));
   if (!texts.includes(undefined)) {
     return { bytes, text: texts.join(''), guessed: false };
   }

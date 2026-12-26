@@ -68,6 +68,7 @@ const messages: typeof en = {
       invalidImage: 'この画像を開けません。',
       notFound: '画像からQRコードが見つかりませんでした。',
       guessed: '文字コードの指定がないため、Shift_JISとして読み取りました。バイナリデータの可能性もあります。',
+      details: '生データとBase64',
       rawData: '生データ（16進数）'
     },
     textImage: {

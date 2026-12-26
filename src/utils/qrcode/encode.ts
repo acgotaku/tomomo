@@ -15,57 +15,110 @@ class BitWriter {
 
 interface Segment {
   mode: Mode;
-  /** the number of characters */
-  count: number;
-  bits: Array<number>;
+  bytes: Uint8Array;
 }
 
-function createSegment(data: string | Uint8Array): Segment {
-  const writer = new BitWriter();
+/** The modes for a text, with the bits per character in sixths of a bit to avoid fractions */
+const TEXT_MODES = [
+  { mode: 'byte', cost: 48, pattern: /[^]/ },
+  { mode: 'alphanumeric', cost: 33, pattern: /[0-9A-Z $%*+\-./:]/ },
+  { mode: 'numeric', cost: 20, pattern: /\d/ }
+] as const;
 
-  if (typeof data === 'string' && /^\d+$/.test(data)) {
-    for (const digits of data.match(/\d{1,3}/g) ?? []) {
+/** Splits a text into segments, so that it takes the fewest bits in the version. */
+function createSegments(bytes: Uint8Array, version: number): Array<Segment> {
+  const headers = TEXT_MODES.map(({ mode }) => (4 + getCountBits(mode, version)) * 6);
+  // the lowest cost of the text so far, when it goes on in each of the modes
+  let costs = headers;
+  // the mode of each byte, which depends on the mode after it
+  const choices: Array<Array<number>> = [];
+  for (const byte of bytes) {
+    const char = String.fromCharCode(byte);
+    const ends = TEXT_MODES.map(({ cost, pattern }, mode) => (pattern.test(char) ? costs[mode] + cost : Infinity));
+    const choice = headers.map((_, mode) => mode);
+    costs = headers.map((header, next) => {
+      let lowest = ends[next];
+      ends.forEach((end, mode) => {
+        // a segment takes whole bits
+        const cost = Math.ceil(end / 6) * 6 + header;
+        if (cost < lowest) {
+          lowest = cost;
+          choice[next] = mode;
+        }
+      });
+      return lowest;
+    });
+    choices.push(choice);
+  }
+
+  const segments: Array<Segment> = [];
+  let current = costs.indexOf(Math.min(...costs));
+  let end = bytes.length;
+  for (let i = bytes.length - 1; i >= 0; i--) {
+    const mode = choices[i][current];
+    if (mode !== current) {
+      segments.unshift({ mode: TEXT_MODES[current].mode, bytes: bytes.subarray(i + 1, end) });
+      end = i + 1;
+      current = mode;
+    }
+  }
+  segments.unshift({ mode: TEXT_MODES[current].mode, bytes: bytes.subarray(0, end) });
+  return segments;
+}
+
+function writeSegment(writer: BitWriter, { mode, bytes }: Segment, version: number): void {
+  writer.write(MODES[mode].indicator, 4);
+  writer.write(bytes.length, getCountBits(mode, version));
+  if (mode === 'byte') {
+    bytes.forEach(byte => writer.write(byte, 8));
+    return;
+  }
+
+  const text = String.fromCharCode(...bytes);
+  if (mode === 'numeric') {
+    for (const digits of text.match(/\d{1,3}/g) ?? []) {
       writer.write(Number(digits), digits.length * 3 + 1);
     }
-    return { mode: 'numeric', count: data.length, bits: writer.bits };
+    return;
   }
-
-  if (typeof data === 'string' && [...data].every(char => ALPHANUMERIC.includes(char))) {
-    for (const [first, second] of data.match(/..?/g) ?? []) {
-      const value = ALPHANUMERIC.indexOf(first);
-      if (second) {
-        writer.write(value * 45 + ALPHANUMERIC.indexOf(second), 11);
-      } else {
-        writer.write(value, 6);
-      }
+  for (const [first, second] of text.match(/..?/g) ?? []) {
+    const value = ALPHANUMERIC.indexOf(first);
+    if (second) {
+      writer.write(value * 45 + ALPHANUMERIC.indexOf(second), 11);
+    } else {
+      writer.write(value, 6);
     }
-    return { mode: 'alphanumeric', count: data.length, bits: writer.bits };
   }
-
-  const bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data;
-  bytes.forEach(byte => writer.write(byte, 8));
-  return { mode: 'byte', count: bytes.length, bits: writer.bits };
 }
 
-/** The smallest version that holds the segment. */
-function findVersion({ mode, count, bits }: Segment): number | undefined {
+/** Writes the data in the smallest version that holds it. */
+function writeData(data: string | Uint8Array): { version: number; writer: BitWriter } | undefined {
+  const bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data;
+  // digits take the least space, 10 bits for three of them
+  if ((bytes.length * 10) / 3 > getCapacity(MAX_VERSION)) {
+    return undefined;
+  }
+
+  let writer: BitWriter | undefined;
   for (let version = 1; version <= MAX_VERSION; version++) {
-    const countBits = getCountBits(mode, version);
-    const capacity = getCapacity(version);
-    if (count < 2 ** countBits && 4 + countBits + bits.length <= capacity) {
-      return version;
+    // the length of the counts only changes in versions 10 and 27
+    if (!writer || version === 10 || version === 27) {
+      writer = new BitWriter();
+      const segments: Array<Segment> = typeof data === 'string' ? createSegments(bytes, version) : [{ mode: 'byte', bytes }];
+      for (const segment of segments) {
+        writeSegment(writer, segment, version);
+      }
+    }
+    if (writer.bits.length <= getCapacity(version)) {
+      return { version, writer };
     }
   }
 }
 
 const getCapacity = (version: number) => getBlocks(version, LEVEL).dataLengths.reduce((sum, value) => sum + value) * 8;
 
-function createCodewords({ mode, count, bits }: Segment, version: number) {
+function createCodewords(writer: BitWriter, version: number) {
   const capacity = getCapacity(version);
-  const writer = new BitWriter();
-  writer.write(MODES[mode].indicator, 4);
-  writer.write(count, getCountBits(mode, version));
-  bits.forEach(bit => writer.bits.push(bit));
   // the terminator, then padding up to the capacity
   writer.write(0, Math.min(4, capacity - writer.bits.length));
   writer.write(0, (8 - (writer.bits.length % 8)) % 8);
@@ -138,15 +191,15 @@ function getPenalty({ size, modules }: Matrix): number {
  * @returns undefined when the data does not fit into a QR code
  */
 export function encodeQRCode(data: string | Uint8Array): Matrix | undefined {
-  const segment = createSegment(data);
-  const version = findVersion(segment);
-  if (!version) {
+  const written = writeData(data);
+  if (!written) {
     return undefined;
   }
+  const { version, writer } = written;
 
   const layout = createLayout(version);
   const { size, modules } = layout;
-  const codewords = createCodewords(segment, version);
+  const codewords = createCodewords(writer, version);
   const positions = [...getDataPositions(layout)];
   positions.forEach(([x, y], i) => {
     // a few modules can remain after the last codeword

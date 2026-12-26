@@ -68,6 +68,7 @@ const messages: typeof en = {
       invalidImage: '无法打开这张图片。',
       notFound: '图片中没有找到二维码。',
       guessed: '二维码没有注明编码，这里按 Shift_JIS 显示文字，内容也可能是二进制数据。',
+      details: '原始数据和 Base64',
       rawData: '原始数据（十六进制）'
     },
     textImage: {
