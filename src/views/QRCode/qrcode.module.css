@@ -32,7 +32,12 @@
   gap: 16px;
   width: 320px;
   max-width: 100%;
-  min-height: 248px;
+  min-height: 368px;
+}
+
+.image {
+  max-width: 100%;
+  height: auto;
 }
 
 .download {

@@ -15,7 +15,7 @@ import styles from './qrcode.module.css';
 
 type InputType = 'text' | 'base64';
 
-const SIZE = 200;
+const SIZE = 320;
 
 function createQRCode(
   text: string,
@@ -69,7 +69,13 @@ const Generator = () => {
       <div className={styles.output}>
         {matrix && svg && (
           <>
-            <img src={svg} width={SIZE} height={SIZE} alt="QR Code" />
+            <img
+              className={styles.image}
+              src={svg}
+              width={SIZE}
+              height={SIZE}
+              alt="QR Code"
+            />
             <div className={styles.download}>
               <Button onClick={() => downloadFile(svg, 'qrcode.svg')}>
                 {t('views.qrcode.download', { format: 'SVG' })}
