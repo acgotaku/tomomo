@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, message, Select, Textarea } from '@/components';
+import { Button, Select, Textarea } from '@/components';
+import { useCopy } from '@/hooks/useCopy';
 import viewStyles from '@/styles/view.module.css';
 import { convertKana, type KanaStyle, type Width } from '@/utils/hirakana';
 import styles from './hirakana.module.css';
@@ -11,15 +12,7 @@ const Hirakana = () => {
   const [width, setWidth] = useState<Width>('full');
   const [kanaStyle, setKanaStyle] = useState<KanaStyle>('katakana');
   const convertedText = convertKana(text, kanaStyle, width);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(convertedText);
-      message.success(t('common.copySuccess'));
-    } catch {
-      message.warning(t('common.copyFailed'));
-    }
-  };
+  const copy = useCopy();
 
   return (
     <div className={viewStyles.view}>
@@ -59,7 +52,11 @@ const Hirakana = () => {
               ]}
               onChange={setKanaStyle}
             />
-            <Button color="primary" onClick={copy} disabled={!convertedText}>
+            <Button
+              color="primary"
+              onClick={() => copy(convertedText)}
+              disabled={!convertedText}
+            >
               {t('common.copy')}
             </Button>
           </div>

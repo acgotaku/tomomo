@@ -50,8 +50,25 @@ const messages: typeof en = {
       description: '文章に含まれる全角文字と半角文字をチェックします。入力するとすぐに該当する文字がハイライト表示されます。'
     },
     qrcode: {
-      title: 'QRコード作成',
-      description: 'テキストやURLからQRコードを無料で作成できます。入力するとブラウザ上ですぐに生成されます。'
+      title: 'QRコード作成・読み取り',
+      description: 'テキスト、URL、Base64形式のバイナリデータからQRコードを作成できます。画像をアップロードしてQRコードを読み取ることもできます。無料で、データは外部に送信されません。',
+      create: '作成',
+      read: '読み取り',
+      inputType: '入力形式',
+      text: 'テキスト',
+      base64: 'Base64',
+      textPlaceholder: 'テキストまたはURLを入力してください',
+      base64Placeholder: 'バイナリデータをBase64で入力してください',
+      invalidBase64: 'Base64の形式が正しくありません。',
+      tooLong: '長すぎるため、QRコードを作成できません。',
+      download: '{{format}}を保存',
+      upload: '画像を選択',
+      reading: '読み取り中…',
+      hint: '画像は外部に送信されません。',
+      invalidImage: 'この画像を開けません。',
+      notFound: '画像からQRコードが見つかりませんでした。',
+      guessed: '文字コードの指定がないため、Shift_JISとして読み取りました。バイナリデータの可能性もあります。',
+      rawData: '生データ（16進数）'
     },
     textImage: {
       title: 'テキスト画像作成',

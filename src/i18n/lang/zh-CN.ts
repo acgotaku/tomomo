@@ -50,8 +50,25 @@ const messages: typeof en = {
       description: '检查文本中的全角和半角字符，输入后立即高亮显示。'
     },
     qrcode: {
-      title: '二维码生成器',
-      description: '把任意文字或网址免费生成二维码，输入后在浏览器中立即生成。'
+      title: '二维码生成与解析',
+      description: '把文字、网址或 Base64 格式的二进制数据生成二维码，也可以上传图片解析其中的二维码。免费使用，数据不会离开浏览器。',
+      create: '生成',
+      read: '解析',
+      inputType: '输入类型',
+      text: '文本',
+      base64: 'Base64',
+      textPlaceholder: '输入文字或网址',
+      base64Placeholder: '输入 Base64 格式的二进制数据',
+      invalidBase64: '不是有效的 Base64。',
+      tooLong: '内容太长，无法生成二维码。',
+      download: '下载 {{format}}',
+      upload: '上传图片',
+      reading: '解析中…',
+      hint: '图片不会上传到服务器。',
+      invalidImage: '无法打开这张图片。',
+      notFound: '图片中没有找到二维码。',
+      guessed: '二维码没有注明编码，这里按 Shift_JIS 显示文字，内容也可能是二进制数据。',
+      rawData: '原始数据（十六进制）'
     },
     textImage: {
       title: '文字转图片',
