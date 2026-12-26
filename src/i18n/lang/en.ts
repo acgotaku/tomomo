@@ -48,8 +48,26 @@ export default {
       description: 'Check which characters in a text are full-width and which are half-width. The matching characters are highlighted as you type.'
     },
     qrcode: {
-      title: 'QR Code Generator',
-      description: 'Create a QR code from any text or URL for free. The code is generated in your browser while you type.'
+      title: 'QR Code Generator & Reader',
+      description: 'Create a QR code from text, a URL or Base64 binary data, or upload an image to read the QR code in it. Free, and nothing leaves your browser.',
+      create: 'Create',
+      read: 'Read',
+      inputType: 'Input type',
+      text: 'Text',
+      base64: 'Base64',
+      textPlaceholder: 'Enter text or a URL',
+      base64Placeholder: 'Enter binary data as Base64',
+      invalidBase64: 'This is not valid Base64.',
+      tooLong: 'This is too long for a QR code.',
+      download: 'Download {{format}}',
+      upload: 'Upload image',
+      reading: 'Reading…',
+      hint: 'The image stays in your browser.',
+      invalidImage: 'This image cannot be opened.',
+      notFound: 'No QR code was found in the image.',
+      guessed: 'The code does not name its encoding. The text was read as Shift_JIS, but the content can also be binary data.',
+      details: 'Raw data and Base64',
+      rawData: 'Raw data (hex)'
     },
     textImage: {
       title: 'Text to Image',

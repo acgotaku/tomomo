@@ -1,3 +1,13 @@
+.section {
+  padding-bottom: 32px;
+}
+
+.subtitle {
+  font-size: 18px;
+  margin: 16px;
+  text-align: center;
+}
+
 .container {
   display: flex;
   align-items: center;
@@ -9,14 +19,94 @@
   max-width: 100%;
 }
 
+.select {
+  width: 112px;
+  margin-bottom: 16px;
+}
+
+.output {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 320px;
+  max-width: 100%;
+  min-height: 368px;
+}
+
 .image {
-  width: 200px;
-  height: 200px;
+  max-width: 100%;
+  height: auto;
+}
+
+.download {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.reader {
+  width: 640px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.hint {
+  color: var(--color-secondary);
+}
+
+.error {
+  width: 100%;
+  color: var(--color-danger);
+  text-align: center;
+}
+
+.result {
+  margin-top: 16px;
+}
+
+.details {
+  margin-top: 16px;
+}
+
+/* the browser puts the content in a pseudo-element, which does not pass on the inherited value */
+.details > * {
+  box-sizing: border-box;
+}
+
+.details summary {
+  width: fit-content;
+  color: var(--color-secondary);
+  cursor: pointer;
+}
+
+.resultHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
 }
 
 @media (max-width: 960px) {
   .container {
     padding: 8px;
     flex-direction: column;
+    gap: 16px;
+  }
+
+  .reader {
+    padding: 8px;
   }
 }
